@@ -10,11 +10,14 @@ Welcome to the `basd` wiki!
 
 
 ## Overview
-* [Installation](https://github.com/JGCRI/basd/wiki/installation)
+* [Installation](https://github.com/JGCRI/basd/wiki/Installation)
+* [Getting Started](https://github.com/JGCRI/basd/wiki/Getting-Started)
 * [Beginner Tutorials](https://github.com/JGCRI/basd/tree/main/notebooks)
-* [Current Status/Limitations](https://github.com/JGCRI/basd/wiki/status)
-* [Documentation Site]() (Documentation can currently only be made using `sphinx` and `autodoc`. Website is not available)
+* [Current Status/Limitations](https://github.com/JGCRI/basd/wiki/Status)
+* [Documentation Site](https://jgcri.github.io/basd/index.html)
 
 ## For additional details see:
 * [Bias Adjustment Page](https://github.com/JGCRI/basd/wiki/Bias-Adjustment)
 * [Statistical Downscaling Page](https://github.com/JGCRI/basd/wiki/Statistical-Downscaling)
+* [Parameter Selection](https://github.com/JGCRI/basd/wiki/Parameters)
+* [BASD with CMIP6](https://github.com/JGCRI/basd/wiki/CMIP6)
