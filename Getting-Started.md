@@ -77,7 +77,7 @@ simulation_application = simulation_application.sel(time = slice(f'{application_
 
     4.1. Bias Adjustment.
 
-    First we initialize the bias adjustment step by providing out data, parameters, and the name of the variable that we're adjusting.
+    First we initialize the bias adjustment step by providing our data, parameters, and the name of the variable that we're adjusting.
 
     ```py
     # Initialize Bias Adjustment
@@ -103,3 +103,52 @@ simulation_application = simulation_application.sel(time = slice(f'{application_
     ```
 
     4.2. Statistical Downscaling
+
+    Again, we begin by initializing our downscaling object, which requires the input datasets, name of the climate variable, and parameter object. The input data sets are the observational data, and the bias-adjusted data created in the previous step.
+
+    We can read in our bias-adjusted data:
+
+    ```py
+    ba_file_name = os.path.join(output_ba_path, output_day_ba_file_name)
+    ba_simulation_data = xr.open_mfdataset( ba_file_name, chunks={'time': 100} )
+    ```
+
+    and then initialize our downscaling process:
+
+    ```py
+    ds = basd.init_downscaling(
+        observational_data,
+        ba_simulation_data,
+        'pr',
+        parameters
+    )
+    ``` 
+
+    Again, just like the bias-adjustment we can now run the downscaling by supplying the output of that initialization, as well as paths and names of files depending on if we want daily or monthly data output, or both like in this case. This performs the downscaling algorithm and saves the output as NetCDF.
+
+    ```py
+    basd.downscale(
+        init_output = ds,
+        output_dir = output_basd_path,
+        day_file = output_day_basd_file,
+        month_file = output_mon_basd_file,
+        encoding={'pr': fine_encoding}
+    )
+    ```
+
+    In this case we also supplied an encoding for the precipitation data as saved to NetCDF. This may look like the following for example:
+
+    ```py
+    # NetCDF output encoding
+    fine_encoding = {
+        'zlib': True, # Compression engine
+        'shuffle': True, # Memory storage option often useful when losts of 0s present
+        'complevel': 5, # Compression level
+        'fletcher32': False, # Optional checksums
+        'contiguous': False, # Storage option good for large chunked data
+        'chunksizes': (1, 360, 720), # 1 point per chunk along time, 360 lat, 720 lon
+        'dtype': 'float32',
+        'missing_value': 1e+20,
+        '_FillValue': 1e+20
+    }
+    ```
